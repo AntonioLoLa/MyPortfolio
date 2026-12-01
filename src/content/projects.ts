@@ -32,7 +32,7 @@ export const projects: Project[] = [
   { slug: 'resolver', no: '01', anchor: 'resolver', status: 'progress', years: '2026', visibility: 'private' },
   { slug: 'f1', no: '02', anchor: 'f1', status: 'built', years: '2026', repo: 'f1-champion-predictor' },
   { slug: 'exte', no: '03', anchor: 'practice', status: 'built', years: '2024—', visibility: 'proprietary' },
-  { slug: 'expenses', no: '04', anchor: 'workshop', status: 'built', years: '2025', repo: 'Calculation-expenses' },
+  { slug: 'expenses', no: '04', anchor: 'workshop', status: 'built', years: '2025', repo: 'expense-optimizer' },
   {
     slug: 'cutting',
     no: '05',

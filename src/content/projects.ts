@@ -46,4 +46,4 @@ export const projects: Project[] = [
 ];
 
 /** Public repositories that should never appear in the automatic list. */
-export const hiddenRepos = new Set<string>(['MyPortfolio']);
+export const hiddenRepos = new Set<string>(['MyPortfolio', 'AntonioLoLa']);

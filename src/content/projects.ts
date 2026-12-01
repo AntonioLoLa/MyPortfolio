@@ -29,7 +29,7 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  { slug: 'resolver', no: '01', anchor: 'resolver', status: 'progress', years: '2026', visibility: 'private' },
+  { slug: 'resolver', no: '01', anchor: 'resolver', status: 'built', years: '2026', visibility: 'private' },
   { slug: 'f1', no: '02', anchor: 'f1', status: 'built', years: '2026', repo: 'f1-champion-predictor' },
   { slug: 'exte', no: '03', anchor: 'practice', status: 'built', years: '2024—', visibility: 'proprietary' },
   { slug: 'expenses', no: '04', anchor: 'workshop', status: 'built', years: '2025', repo: 'expense-optimizer' },
@@ -42,7 +42,7 @@ export const projects: Project[] = [
     repo: 'ProgramaCortes',
     demo: 'https://mafac-programa-cortes.vercel.app/',
   },
-  { slug: 'chess', no: '06', anchor: 'workshop', status: 'built', years: '2024', repo: 'TQS_chess_2024' },
+  { slug: 'catch', no: '06', anchor: 'workshop', status: 'built', years: '2023–24', repo: 'gotta-catch-em-all' },
 ];
 
 /** Public repositories that should never appear in the automatic list. */

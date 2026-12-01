@@ -15,19 +15,19 @@ type NodeId =
   | 'verify';
 
 /**
- * Status of each stage, as of the private repository's own status line (Oct 2026).
- * Update here when a milestone lands — the figure and its legend follow.
+ * Status each stage reached when the internship ended (Nov 2026), from the private
+ * repository's own README. The figure and its legend follow this list.
  */
 const flow: { id: NodeId; status: Status; edge?: 'lowConfidence' | 'sensitive' | 'rejected' | 'failed' }[] = [
-  { id: 'intake', status: 'progress' },
+  { id: 'intake', status: 'built' },
   { id: 'classify', status: 'built', edge: 'lowConfidence' },
-  { id: 'retrieve', status: 'planned' },
-  { id: 'diagnose', status: 'planned' },
-  { id: 'plan', status: 'planned' },
-  { id: 'policy', status: 'planned', edge: 'sensitive' },
-  { id: 'approve', status: 'progress', edge: 'rejected' },
-  { id: 'execute', status: 'planned' },
-  { id: 'verify', status: 'planned', edge: 'failed' },
+  { id: 'retrieve', status: 'built' },
+  { id: 'diagnose', status: 'built' },
+  { id: 'plan', status: 'built' },
+  { id: 'policy', status: 'built', edge: 'sensitive' },
+  { id: 'approve', status: 'planned', edge: 'rejected' },
+  { id: 'execute', status: 'built' },
+  { id: 'verify', status: 'built', edge: 'failed' },
 ];
 
 type TraceEvent = { t: string; n: NodeId; m: string };

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Antonio Lozano — Software engineer moving into applied AI",
-    "description": "Field notes from a software engineer: two years building EXTE's internal platform end to end, an agentic support-resolver internship at Sopra Steria, and ML projects evaluated against a baseline. MSc in Artificial Intelligence (UNIR).",
+    "description": "Field notes from a software engineer: two years building EXTE's internal platform end to end, an internship at Sopra Steria building an agentic support resolver, and ML projects evaluated against a baseline. MSc in Artificial Intelligence (UNIR).",
     "keywords": "AI Engineer, Applied AI Engineer, Machine Learning Engineer, MLOps, Software Engineer, Backend Engineer, Full-Stack, Python, FastAPI, LLM agents, RAG, walk-forward validation, Barcelona",
     "ogAlt": "Antonio Lozano — Field notes on engineering applied AI"
   },
@@ -34,7 +34,7 @@
     "name": "Antonio Lozano Larrubia",
     "role": "Software engineer, moving into applied AI",
     "headline": "Software engineer working on the parts of AI that have to be <em>measured</em>.",
-    "dek": "Two years building systems end to end at EXTE, an AdTech company: APIs, integrations, geospatial data and the interfaces people use them through. Now an MSc in Artificial Intelligence, an agentic support-resolver internship at Sopra Steria, and machine-learning work reported against a baseline, not a demo.",
+    "dek": "Two years building systems end to end at EXTE, an AdTech company: APIs, integrations, geospatial data and the interfaces people use them through. Now an MSc in Artificial Intelligence, a completed internship at Sopra Steria building an agentic support resolver, and machine-learning work reported against a baseline, not a demo.",
     "links": {
       "work": "Selected work",
       "github": "GitHub",
@@ -93,21 +93,21 @@
       "title": "Bar-cutting planner for MAFAC",
       "kind": "Workshop tool · Next.js"
     },
-    "chess": {
-      "title": "Chess, under test",
-      "kind": "Software quality · Java"
+    "catch": {
+      "title": "Game rules on the server",
+      "kind": "Web game · Vue 3 + Express"
     }
   },
   "resolver": {
     "kicker": "Entry 01 · Agentic AI · Sopra Steria, curricular internship (MSc AI)",
     "title": "An incident resolver that has to show its work",
-    "standfirst": "The brief is not a chatbot. It is an agent that takes an L1/L2 support incident, classifies it, gathers evidence, proposes a diagnosis, acts only inside a safety policy, asks a person before anything sensitive, and verifies the result before calling the incident closed.",
+    "standfirst": "The brief was not a chatbot. It was an agent that takes an L1/L2 support incident, classifies it, gathers evidence, proposes a diagnosis, acts only inside a safety policy, asks a person before anything sensitive, and verifies the result before calling the incident closed.",
     "problemTitle": "The problem",
     "problem": "Most L1/L2 tickets are repetitive: a locked account, a VPN that won't stay connected, a missing folder permission. But an LLM that answers a ticket is not one that resolves it safely. The engineering problem is control: deciding when the agent may act, recording why it acted, and knowing when to hand over.",
     "roleTitle": "My part",
-    "role": "I am building the prototype as my master's internship challenge, working on the backend, the incident routing, its evaluation and the workflow around them. It runs only against simulated scenarios: no real credentials, users or corporate systems.",
-    "statusTitle": "Where it stands",
-    "statusDate": "October 2026",
+    "role": "The prototype was a team effort and my master's internship challenge. My part was the backend, the incident routing, its evaluation and the workflow around them. It runs only against simulated scenarios: no real credentials, users or corporate systems.",
+    "statusTitle": "Where it ended",
+    "statusDate": "November 2026",
     "status": [
       {
         "s": "built",
@@ -115,25 +115,33 @@
       },
       {
         "s": "built",
-        "t": "LLM incident router: classification, fallback to a human and a background judge, with an offline evaluation harness."
+        "t": "LLM incident router: classification, clarifying questions, fallback to a human and a background judge, with an offline evaluation harness."
       },
       {
-        "s": "progress",
-        "t": "Web client (Vue 3, TypeScript): chat, approvals and ticket flow, currently on mocked data."
+        "s": "built",
+        "t": "Resolver agent as a graph with one profile per use case, hybrid retrieval over runbooks (embeddings + full-text) and diagnostic tools."
+      },
+      {
+        "s": "built",
+        "t": "Sandboxed execution per user, a risk gate that lets the agent run only low-risk actions, and verification of the outcome; anything else is escalated to a technician with a ticket."
+      },
+      {
+        "s": "built",
+        "t": "Web client (Vue 3, TypeScript): chat with the agent's steps streamed live, incident history and a support panel."
+      },
+      {
+        "s": "built",
+        "t": "Automated evaluation of the router, the retrieval and prompt injection; tracing with OpenTelemetry."
       },
       {
         "s": "planned",
-        "t": "Agent graph, hybrid retrieval over runbooks (embeddings + BM25) and diagnostic tools."
-      },
-      {
-        "s": "planned",
-        "t": "Sandboxed execution, policy gates and verification of the outcome."
+        "t": "Left out of scope: human approval of sensitive actions and a full policy engine."
       }
     ],
-    "scope": "Stack in the challenge scope: Python, FastAPI, LangGraph, PostgreSQL + pgvector, Redis, Pydantic, Docker Compose, automated evaluation. Listed as scope, not as finished work.",
+    "scope": "Stack: Python, FastAPI, LangGraph, PostgreSQL + pgvector, Pydantic, Vue 3, Docker Compose, automated evaluation.",
     "confidential": "Private repository. Described at the level of the public challenge; no code, data, prompts or internal documents are published here.",
     "figTitle": "Incident resolution as a state machine",
-    "figCaption": "Conceptual flow of the target system; each stage carries its current status. The trace is a synthetic incident written for this page.",
+    "figCaption": "Conceptual flow of the system; each stage carries the status it reached. The trace is a synthetic incident written for this page.",
     "nodes": {
       "intake": "Intake",
       "classify": "Classify",
@@ -418,9 +426,11 @@
       "figCaption": "The repository's algorithm, re-run on an illustrative cutting list with stock length 650. Shaded: off-cut.",
       "bar": "Bar"
     },
-    "chess": {
-      "text": "A complete chess game in Java, written with a classmate for a software-quality course: legal-move validation for every piece, and a test suite built alongside the code with JUnit 5 and Mockito.",
-      "facts": "{tests} JUnit test cases · {commits} commits"
+    "catch": {
+      "text": "A tile-based 2D creature-catching game, built with a classmate in the third year of the degree. The browser only draws and sends input; the server decides. Stepping into tall grass opens a long-poll that rejects after 4 seconds (a wild encounter) unless the player steps out first, and a capture is a chain of three one-second ticks at 80 % each, so about half the throws succeed. The client only reacts to HTTP status codes.",
+      "facts": "{tests} node:test tests · Docker · CI",
+      "figLabel": "Probability that a capture is still going after each of the three ticks: 0.8, 0.64 and 0.51",
+      "tick": "Tick"
     },
     "live": "Live",
     "code": "Code"
@@ -434,7 +444,7 @@
         "y": "2021–25",
         "h": "BSc Computer Engineering",
         "o": "Universitat Autònoma de Barcelona",
-        "n": "Information Technology specialisation; software quality with tests (entry 06)."
+        "n": "Information Technology specialisation; a client–server web game built in a pair (entry 06)."
       },
       {
         "y": "2024—",
@@ -470,7 +480,7 @@
         "y": "2026",
         "h": "AI internship",
         "o": "Sopra Steria",
-        "n": "Agents with control and traceability (entry 01)."
+        "n": "Built an incident-resolving agent with control and traceability, in a team (entry 01)."
       }
     ],
     "lookingTitle": "What I am looking for",
@@ -515,12 +525,12 @@
       {
         "a": "Frontend",
         "t": "Vue.js, TypeScript, design-system components, Next.js, Streamlit",
-        "w": "03 · 01 · 05"
+        "w": "03 · 01 · 05 · 06"
       },
       {
         "a": "Quality",
-        "t": "pytest, JUnit, Mockito, Jest, mypy --strict, specs before code",
-        "w": "02 · 06 · 05"
+        "t": "pytest, Jest, node:test, mypy --strict, specs before code",
+        "w": "02 · 05 · 06"
       }
     ],
     "languagesTitle": "Languages",

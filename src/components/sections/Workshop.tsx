@@ -7,7 +7,7 @@ import { StatusMark } from '@/components/ui/Evidence';
 import CutPlan from '@/components/figures/CutPlan';
 
 /** Counted in each repository at the time of writing; see docs/MAINTENANCE.md. */
-const counts = { expensesTests: 19, chessTests: 146, chessCommits: 105 };
+const counts = { expensesTests: 19, catchTests: 13 };
 
 async function EntryLinks({ slug }: { slug: string }) {
   const t = await getTranslations('workshop');
@@ -42,43 +42,26 @@ function EntryHead({ id, no, title, kind }: { id: string; no: string; title: str
   );
 }
 
-/** A small knight on d4 and the eight squares the move validator must accept. */
-function KnightRule() {
-  const knight = { f: 3, r: 3 }; // d4, 0-indexed
-  const moves = new Set(
-    [
-      [1, 2],
-      [2, 1],
-      [2, -1],
-      [1, -2],
-      [-1, -2],
-      [-2, -1],
-      [-2, 1],
-      [-1, 2],
-    ].map(([df, dr]) => `${knight.f + df},${knight.r + dr}`),
-  );
+/**
+ * The capture rule from the game server: three one-second ticks, each passing with
+ * probability 0.8. Each bar is the chance the ball still holds after that tick.
+ */
+function CaptureOdds({ label, tick }: { label: string; tick: string }) {
+  const odds = [0.8, 0.64, 0.512];
   return (
-    <svg viewBox="0 0 96 96" className="h-auto w-32 shrink-0" role="img" aria-label="Knight on d4 with its eight legal destination squares marked">
-      {Array.from({ length: 64 }, (_, k) => {
-        const f = k % 8;
-        const r = 7 - Math.floor(k / 8);
-        const dark = (f + r) % 2 === 0;
-        return (
-          <g key={k}>
-            <rect x={f * 12} y={(7 - r) * 12} width={12} height={12} fill={dark ? 'rgb(var(--ink) / 0.14)' : 'transparent'} />
-            {moves.has(`${f},${r}`) && <circle cx={f * 12 + 6} cy={(7 - r) * 12 + 6} r={2.6} fill="rgb(var(--signal-mark))" />}
-            {f === knight.f && r === knight.r && (
-              <g>
-                <rect x={f * 12 + 1.5} y={(7 - r) * 12 + 1.5} width={9} height={9} fill="rgb(var(--ink))" />
-                <text x={f * 12 + 6} y={(7 - r) * 12 + 8.6} textAnchor="middle" fontSize="7" className="font-mono" fill="rgb(var(--paper))">
-                  N
-                </text>
-              </g>
-            )}
-          </g>
-        );
-      })}
-      <rect x={0.5} y={0.5} width={95} height={95} fill="none" stroke="rgb(var(--ink))" />
+    <svg viewBox="0 0 128 72" className="h-auto w-40 shrink-0" role="img" aria-label={label}>
+      {odds.map((p, i) => (
+        <g key={i}>
+          <text x={0} y={i * 22 + 13} fontSize="7" className="font-mono" fill="rgb(var(--ink) / 0.6)">
+            {tick} {i + 1}
+          </text>
+          <rect x={30} y={i * 22 + 5} width={80} height={10} fill="rgb(var(--ink) / 0.14)" />
+          <rect x={30} y={i * 22 + 5} width={80 * p} height={10} fill={i === 2 ? 'rgb(var(--signal-mark))' : 'rgb(var(--ink))'} />
+          <text x={113} y={i * 22 + 13} fontSize="7" className="font-mono tabular" fill="rgb(var(--ink))">
+            {p.toFixed(2)}
+          </text>
+        </g>
+      ))}
     </svg>
   );
 }
@@ -128,17 +111,17 @@ export default async function Workshop() {
             <EntryLinks slug="cutting" />
           </article>
 
-          <article className="col-span-4 md:col-span-12" aria-labelledby="entry-chess">
+          <article className="col-span-4 md:col-span-12" aria-labelledby="entry-catch">
             <div className="grid gap-6 md:grid-cols-12">
               <div className="md:col-span-5">
-                <EntryHead id="entry-chess" no="06" title={tp('chess.title')} kind={tp('chess.kind')} />
+                <EntryHead id="entry-catch" no="06" title={tp('catch.title')} kind={tp('catch.kind')} />
               </div>
-              <div className="flex gap-6 md:col-span-7">
-                <KnightRule />
+              <div className="flex flex-col gap-6 sm:flex-row md:col-span-7">
+                <CaptureOdds label={t('catch.figLabel')} tick={t('catch.tick')} />
                 <div>
-                  <p className="text-[0.9375rem] leading-relaxed text-ink-2">{t('chess.text')}</p>
-                  <p className="meta mt-3">{t('chess.facts', { tests: counts.chessTests, commits: counts.chessCommits })}</p>
-                  <EntryLinks slug="chess" />
+                  <p className="text-[0.9375rem] leading-relaxed text-ink-2">{t('catch.text')}</p>
+                  <p className="meta mt-3">{t('catch.facts', { tests: counts.catchTests })}</p>
+                  <EntryLinks slug="catch" />
                 </div>
               </div>
             </div>

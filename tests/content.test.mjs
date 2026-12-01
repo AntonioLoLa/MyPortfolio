@@ -1,7 +1,7 @@
 /**
  * Guards for the published content: the GitHub snapshot is well-formed and public-only,
- * the curated manifest only links repositories the snapshot knows, and private work is
- * never referenced by name.
+ * and every repository the site names or links is one the public snapshot knows, so a
+ * private repository can never be linked, whatever its name.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,13 +11,6 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => readFile(path.join(root, p), 'utf8');
-
-// Repositories that must never appear anywhere in published content. Read from the
-// environment so the names themselves are never committed to this public repository.
-const PRIVATE_NAMES = (process.env.PRIVATE_REPO_NAMES ?? '')
-  .split(',')
-  .map((s) => s.trim())
-  .filter(Boolean);
 
 const snapshot = JSON.parse(await read('src/data/github.json'));
 const manifest = await read('src/content/projects.ts');
@@ -36,7 +29,6 @@ test('snapshot is well-formed', () => {
 test('snapshot contains no private repositories', () => {
   for (const r of snapshot.repos) {
     assert.ok(!('private' in r) || r.private === false, r.name);
-    assert.ok(!PRIVATE_NAMES.includes(r.name), `${r.name} is private`);
   }
 });
 
@@ -47,17 +39,24 @@ test('every curated repository is present in the snapshot', () => {
   for (const name of curated) assert.ok(names.has(name), `${name} missing from snapshot — renamed or made private?`);
 });
 
-test('private repository names never appear in content or messages', { skip: PRIVATE_NAMES.length === 0 && 'set PRIVATE_REPO_NAMES to run' }, async () => {
-  const files = ['messages/en.json', 'messages/es.json', 'src/content/projects.ts', 'src/data/github.json'];
-  for (const dir of ['src/components', 'src/content']) {
+test('every GitHub repository linked from published content is public', async () => {
+  const known = new Set(snapshot.repos.map((r) => r.name.toLowerCase()));
+  const files = ['messages/en.json', 'messages/es.json'];
+  for (const dir of ['src/app', 'src/components', 'src/content', 'src/lib']) {
     for (const f of await readdir(path.join(root, dir), { recursive: true })) {
       if (/\.(tsx?|json)$/.test(f)) files.push(path.join(dir, f));
     }
   }
+  let links = 0;
   for (const f of files) {
     const text = await read(f);
-    for (const name of PRIVATE_NAMES) assert.ok(!text.includes(name), `${name} referenced in ${f}`);
+    for (const m of text.matchAll(/github\.com\/AntonioLoLa\/([A-Za-z0-9._-]+)/gi)) {
+      const name = m[1].replace(/\.git$|\.+$/, '');
+      links++;
+      assert.ok(known.has(name.toLowerCase()), `${f} links ${name}, which is not a public repository`);
+    }
   }
+  assert.ok(links > 0, 'no repository links found: has the URL format changed?');
 });
 
 test('both locales define the same message keys', async () => {

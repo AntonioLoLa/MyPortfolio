@@ -30,8 +30,6 @@ jobs:
 
       - name: Check the snapshot
         run: node --test tests/*.test.mjs
-        env:
-          PRIVATE_REPO_NAMES: ${{ secrets.PRIVATE_REPO_NAMES }}
 
       - name: Open a pull request if anything changed
         uses: peter-evans/create-pull-request@v8

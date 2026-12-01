@@ -47,8 +47,8 @@ These come from reading a repository and must be re-checked by hand when it chan
 | Value | Where | Source |
 | --- | --- | --- |
 | F1 results, model comparison, dataset size, test count | `src/content/f1.ts` | f1-champion-predictor README at the pinned commit; `grep -rc "def test_" tests` |
-| Expense Optimizer test count | `Workshop.tsx` → `counts` | `grep -rc "def test_" tests` in Calculation-expenses |
-| Chess test cases and commits | `Workshop.tsx` → `counts` | `grep -rc "@Test" src` and `git log --oneline \| wc -l` in TQS_chess_2024 |
+| Expense Optimizer test count | `Workshop.tsx` → `counts` | `grep -rc "def test_" tests` in expense-optimizer |
+| gotta-catch-em-all test count | `Workshop.tsx` → `counts` | `grep -rE "^\s*(test\|it)\(" --include=*.js .` (excluding `node_modules`) in gotta-catch-em-all |
 | Resolver stage status | `AgentFlow.tsx` → `flow`, `messages/*` → `resolver.status` | the private repository's own status line — publish only what is authorized |
 
 After a retrain of the F1 model, update `src/content/f1.ts` (including `COMMIT`) from the

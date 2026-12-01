@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Antonio Lozano — Ingeniero de software camino de la IA aplicada",
-    "description": "Cuaderno de un ingeniero de software: dos años construyendo de punta a punta la plataforma interna de EXTE, unas prácticas en Sopra Steria sobre un resolutor agéntico de incidencias y proyectos de ML evaluados contra una línea base. Máster en Inteligencia Artificial (UNIR).",
+    "description": "Cuaderno de un ingeniero de software: dos años construyendo de punta a punta la plataforma interna de EXTE, unas prácticas en Sopra Steria construyendo un resolutor agéntico de incidencias y proyectos de ML evaluados contra una línea base. Máster en Inteligencia Artificial (UNIR).",
     "keywords": "Ingeniero IA, Applied AI, Machine Learning, MLOps, Ingeniero de Software, Ingeniero Backend, Full-Stack, Python, FastAPI, agentes LLM, RAG, validación walk-forward, Barcelona",
     "ogAlt": "Antonio Lozano — Cuaderno de ingeniería de IA aplicada"
   },
@@ -34,7 +34,7 @@
     "name": "Antonio Lozano Larrubia",
     "role": "Ingeniero de software, camino de la IA aplicada",
     "headline": "Ingeniero de software trabajando en la parte de la IA que hay que <em>medir</em>.",
-    "dek": "Dos años construyendo sistemas de punta a punta en EXTE, una empresa de AdTech: APIs, integraciones, datos geoespaciales y las interfaces con las que se usan. Ahora, un Máster en Inteligencia Artificial, unas prácticas en Sopra Steria sobre un resolutor agéntico de incidencias y trabajo de machine learning medido contra una línea base, no contra una demo.",
+    "dek": "Dos años construyendo sistemas de punta a punta en EXTE, una empresa de AdTech: APIs, integraciones, datos geoespaciales y las interfaces con las que se usan. Ahora, un Máster en Inteligencia Artificial, unas prácticas ya terminadas en Sopra Steria construyendo un resolutor agéntico de incidencias y trabajo de machine learning medido contra una línea base, no contra una demo.",
     "links": {
       "work": "Trabajo seleccionado",
       "github": "GitHub",
@@ -93,21 +93,21 @@
       "title": "Planificador de cortes para MAFAC",
       "kind": "Herramienta de taller · Next.js"
     },
-    "chess": {
-      "title": "Ajedrez, bajo test",
-      "kind": "Calidad de software · Java"
+    "catch": {
+      "title": "Las reglas del juego, en el servidor",
+      "kind": "Juego web · Vue 3 + Express"
     }
   },
   "resolver": {
     "kicker": "Entrada 01 · IA agéntica · Sopra Steria, prácticas curriculares (Máster IA)",
     "title": "Un resolutor de incidencias que tiene que justificar lo que hace",
-    "standfirst": "El reto no es un chatbot. Es un agente que recibe una incidencia L1/L2, la clasifica, reúne evidencias, propone un diagnóstico, actúa solo dentro de una política de seguridad, pide permiso a una persona antes de cualquier acción sensible y verifica el resultado antes de dar la incidencia por cerrada.",
+    "standfirst": "El reto no era un chatbot. Era un agente que recibe una incidencia L1/L2, la clasifica, reúne evidencias, propone un diagnóstico, actúa solo dentro de una política de seguridad, pide permiso a una persona antes de cualquier acción sensible y verifica el resultado antes de dar la incidencia por cerrada.",
     "problemTitle": "El problema",
     "problem": "La mayoría de incidencias L1/L2 se repiten: una cuenta bloqueada, una VPN que se desconecta, un permiso que falta en una carpeta. Pero un LLM que responde a una incidencia no es lo mismo que uno que la resuelve con seguridad. El problema de ingeniería es el control: decidir cuándo puede actuar el agente, registrar por qué lo hizo y saber cuándo pasar el caso a una persona.",
     "roleTitle": "Mi parte",
-    "role": "Estoy construyendo el prototipo como reto de mis prácticas del máster: el backend, el enrutado de incidencias, su evaluación y el flujo que los rodea. Solo trabaja con escenarios simulados, sin credenciales, usuarios ni sistemas corporativos reales.",
-    "statusTitle": "Estado actual",
-    "statusDate": "Octubre de 2026",
+    "role": "El prototipo fue un trabajo en equipo y el reto de mis prácticas del máster. Mi parte fue el backend, el enrutado de incidencias, su evaluación y el flujo que los rodea. Solo trabaja con escenarios simulados, sin credenciales, usuarios ni sistemas corporativos reales.",
+    "statusTitle": "Dónde quedó",
+    "statusDate": "Noviembre de 2026",
     "status": [
       {
         "s": "built",
@@ -115,25 +115,33 @@
       },
       {
         "s": "built",
-        "t": "Router de incidencias con LLM: clasificación, derivación a una persona y un juez en segundo plano, con un arnés de evaluación offline."
+        "t": "Router de incidencias con LLM: clasificación, preguntas de aclaración, derivación a una persona y un juez en segundo plano, con un arnés de evaluación offline."
       },
       {
-        "s": "progress",
-        "t": "Cliente web (Vue 3, TypeScript): chat, aprobaciones y flujo de tickets, de momento con datos simulados."
+        "s": "built",
+        "t": "Agente resolutor como grafo con un perfil por caso de uso, recuperación híbrida sobre runbooks (embeddings + texto completo) y herramientas de diagnóstico."
+      },
+      {
+        "s": "built",
+        "t": "Ejecución en sandbox por usuario, una puerta de riesgo que solo deja al agente ejecutar acciones de bajo riesgo y verificación del resultado; el resto se escala a un técnico con un ticket."
+      },
+      {
+        "s": "built",
+        "t": "Cliente web (Vue 3, TypeScript): chat con los pasos del agente en directo, historial de incidencias y un panel de soporte."
+      },
+      {
+        "s": "built",
+        "t": "Evaluación automatizada del router, la recuperación y la inyección de prompts; trazas con OpenTelemetry."
       },
       {
         "s": "planned",
-        "t": "Grafo del agente, recuperación híbrida sobre runbooks (embeddings + BM25) y herramientas de diagnóstico."
-      },
-      {
-        "s": "planned",
-        "t": "Ejecución en sandbox, puertas de política y verificación del resultado."
+        "t": "Fuera del alcance: la aprobación humana de acciones sensibles y un motor de políticas completo."
       }
     ],
-    "scope": "Stack previsto en el alcance del reto: Python, FastAPI, LangGraph, PostgreSQL + pgvector, Redis, Pydantic, Docker Compose y evaluación automatizada. Es alcance, no trabajo terminado.",
+    "scope": "Stack: Python, FastAPI, LangGraph, PostgreSQL + pgvector, Pydantic, Vue 3, Docker Compose y evaluación automatizada.",
     "confidential": "Repositorio privado. Se describe al nivel del reto público; aquí no se publica código, datos, prompts ni documentación interna.",
     "figTitle": "La resolución de incidencias como máquina de estados",
-    "figCaption": "Flujo conceptual del sistema objetivo; cada etapa indica su estado actual. La traza es una incidencia sintética escrita para esta página.",
+    "figCaption": "Flujo conceptual del sistema; cada etapa indica el estado al que llegó. La traza es una incidencia sintética escrita para esta página.",
     "nodes": {
       "intake": "Entrada",
       "classify": "Clasificar",
@@ -418,9 +426,11 @@
       "figCaption": "El algoritmo del repositorio, ejecutado sobre una lista de cortes ilustrativa con barras de 650. Sombreado: sobrante.",
       "bar": "Barra"
     },
-    "chess": {
-      "text": "Un ajedrez completo en Java, escrito con un compañero para una asignatura de calidad de software: validación de movimientos legales para cada pieza y una batería de tests construida junto al código con JUnit 5 y Mockito.",
-      "facts": "{tests} casos de test JUnit · {commits} commits"
+    "catch": {
+      "text": "Un juego 2D por casillas de capturar criaturas, hecho con un compañero en tercero de carrera. El navegador solo dibuja y envía las entradas; decide el servidor. Entrar en la hierba alta abre un long-poll que se rechaza a los 4 segundos (aparece un encuentro) salvo que el jugador salga antes, y una captura es una cadena de tres ticks de un segundo al 80 % cada uno, así que sale bien más o menos la mitad de las veces. El cliente solo reacciona a códigos de estado HTTP.",
+      "facts": "{tests} tests con node:test · Docker · CI",
+      "figLabel": "Probabilidad de que la captura siga en marcha tras cada uno de los tres ticks: 0,8, 0,64 y 0,51",
+      "tick": "Tick"
     },
     "live": "En vivo",
     "code": "Código"
@@ -434,7 +444,7 @@
         "y": "2021–25",
         "h": "Grado en Ingeniería Informática",
         "o": "Universitat Autònoma de Barcelona",
-        "n": "Mención en Tecnologías de la Información; calidad de software con tests (entrada 06)."
+        "n": "Mención en Tecnologías de la Información; un juego web cliente-servidor hecho en pareja (entrada 06)."
       },
       {
         "y": "2024—",
@@ -470,7 +480,7 @@
         "y": "2026",
         "h": "Prácticas en IA",
         "o": "Sopra Steria",
-        "n": "Agentes con control y trazabilidad (entrada 01)."
+        "n": "Construí en equipo un agente que resuelve incidencias con control y trazabilidad (entrada 01)."
       }
     ],
     "lookingTitle": "Qué busco",
@@ -515,12 +525,12 @@
       {
         "a": "Frontend",
         "t": "Vue.js, TypeScript, componentes de design system, Next.js, Streamlit",
-        "w": "03 · 01 · 05"
+        "w": "03 · 01 · 05 · 06"
       },
       {
         "a": "Calidad",
-        "t": "pytest, JUnit, Mockito, Jest, mypy --strict, especificación antes que código",
-        "w": "02 · 06 · 05"
+        "t": "pytest, Jest, node:test, mypy --strict, especificación antes que código",
+        "w": "02 · 05 · 06"
       }
     ],
     "languagesTitle": "Idiomas",

@@ -112,6 +112,14 @@ async function main() {
     });
   }
 
+  // Leave the file untouched when nothing but the timestamp would change, so the weekly
+  // workflow only opens a pull request for real changes.
+  const prev = await readFile(OUT, 'utf8').then(JSON.parse, () => null);
+  if (prev && JSON.stringify(prev.repos) === JSON.stringify(repos)) {
+    console.log(`[sync-github] unchanged since ${prev.syncedAt}; snapshot not rewritten`);
+    return;
+  }
+
   const snapshot = { user: USER, source: 'api.github.com', syncedAt: new Date().toISOString(), repos };
   validate(snapshot);
   await writeFile(OUT, `${JSON.stringify(snapshot, null, 2)}\n`);

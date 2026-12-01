@@ -24,10 +24,10 @@ Three ways it runs:
    the snapshot before every build.
 
 `pnpm test` checks the snapshot is well-formed, contains no private repositories, includes
-every repository the manifest links, and that no private repository name appears in any
-published content. The private names are never written in the code: pass them as a
-comma-separated `PRIVATE_REPO_NAMES` (locally `PRIVATE_REPO_NAMES=name-a,name-b pnpm test`;
-in CI as a repository secret of the same name). Without it, that one check is skipped.
+every repository the manifest links, and that every `github.com/AntonioLoLa/<repo>` link in
+messages and source points to a repository in the public snapshot. It needs no list of
+private names: anything not public is rejected, so a repository made private later fails
+the check until its links are removed.
 
 ## Curating projects
 

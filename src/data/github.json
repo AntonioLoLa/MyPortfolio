@@ -1,8 +1,41 @@
 {
   "user": "AntonioLoLa",
   "source": "api.github.com",
-  "syncedAt": "2026-12-01T21:01:13.485Z",
+  "syncedAt": "2026-12-07T18:21:03.638Z",
   "repos": [
+    {
+      "name": "MyPortfolio",
+      "description": "My personal site: an engineering field journal of my projects, in English and Spanish. Next.js, TypeScript, Tailwind.",
+      "url": "https://github.com/AntonioLoLa/MyPortfolio",
+      "homepage": "https://antoniolola-portfolio.vercel.app",
+      "language": "TypeScript",
+      "topics": [
+        "i18n",
+        "nextjs",
+        "portfolio",
+        "tailwindcss",
+        "typescript",
+        "vercel"
+      ],
+      "license": null,
+      "stars": 0,
+      "archived": false,
+      "createdAt": "2025-07-09T17:30:27Z",
+      "pushedAt": "2026-12-01T23:26:59Z",
+      "signals": {
+        "readme": true,
+        "tests": true,
+        "ci": true,
+        "docker": false,
+        "files": 78
+      },
+      "ci": {
+        "workflow": "CI",
+        "conclusion": "success",
+        "at": "2026-12-01T21:19:28Z",
+        "url": "https://github.com/AntonioLoLa/MyPortfolio/actions/runs/46747442620"
+      }
+    },
     {
       "name": "AntonioLoLa",
       "description": "Profile README",
@@ -162,32 +195,6 @@
         "conclusion": "success",
         "at": "2026-11-25T20:35:37Z",
         "url": "https://github.com/AntonioLoLa/f1-champion-predictor/actions/runs/45694866595"
-      }
-    },
-    {
-      "name": "MyPortfolio",
-      "description": null,
-      "url": "https://github.com/AntonioLoLa/MyPortfolio",
-      "homepage": "https://antoniolola-portfolio.vercel.app",
-      "language": "TypeScript",
-      "topics": [],
-      "license": null,
-      "stars": 0,
-      "archived": false,
-      "createdAt": "2025-07-09T17:30:27Z",
-      "pushedAt": "2026-11-30T18:15:47Z",
-      "signals": {
-        "readme": true,
-        "tests": true,
-        "ci": true,
-        "docker": false,
-        "files": 81
-      },
-      "ci": {
-        "workflow": "CI",
-        "conclusion": "success",
-        "at": "2026-11-18T21:57:45Z",
-        "url": "https://github.com/AntonioLoLa/MyPortfolio/actions/runs/44406696064"
       }
     }
   ]

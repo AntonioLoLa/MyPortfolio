@@ -1,7 +1,7 @@
 {
   "user": "AntonioLoLa",
   "source": "api.github.com",
-  "syncedAt": "2026-12-01T21:01:13.485Z",
+  "syncedAt": "2026-12-15T00:22:54.314Z",
   "repos": [
     {
       "name": "AntonioLoLa",
@@ -14,7 +14,7 @@
       "stars": 0,
       "archived": false,
       "createdAt": "2026-12-01T20:48:30Z",
-      "pushedAt": "2026-12-01T20:55:55Z",
+      "pushedAt": "2026-12-10T20:15:44Z",
       "signals": {
         "readme": true,
         "tests": false,
@@ -23,6 +23,113 @@
         "files": 1
       },
       "ci": null
+    },
+    {
+      "name": "Var-Agent",
+      "description": "Agentic football VAR decisions: deterministic evidence tools, RAG over the official IFAB Laws of the Game, one local LLM step and a rule-based critic. Evaluated against baselines.",
+      "url": "https://github.com/AntonioLoLa/Var-Agent",
+      "homepage": null,
+      "language": "Python",
+      "topics": [
+        "agents",
+        "docker",
+        "evaluation",
+        "fastapi",
+        "football",
+        "langgraph",
+        "llm",
+        "ollama",
+        "opentelemetry",
+        "python",
+        "rag",
+        "signoz",
+        "vue"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "archived": false,
+      "createdAt": "2026-12-09T19:35:13Z",
+      "pushedAt": "2026-12-10T20:15:27Z",
+      "signals": {
+        "readme": true,
+        "tests": true,
+        "ci": true,
+        "docker": true,
+        "files": 189
+      },
+      "ci": {
+        "workflow": "CI",
+        "conclusion": "success",
+        "at": "2026-12-10T20:21:45Z",
+        "url": "https://github.com/AntonioLoLa/Var-Agent/actions/runs/48637798685"
+      }
+    },
+    {
+      "name": "f1-champion-predictor",
+      "description": "Probability of each driver winning the F1 World Championship, after every Grand Prix",
+      "url": "https://github.com/AntonioLoLa/f1-champion-predictor",
+      "homepage": "https://f1-champion-predictor.streamlit.app/",
+      "language": "Python",
+      "topics": [
+        "fastapi",
+        "formula1",
+        "machine-learning",
+        "mlflow",
+        "mlops",
+        "python",
+        "streamlit"
+      ],
+      "license": "MIT",
+      "stars": 0,
+      "archived": false,
+      "createdAt": "2026-07-29T16:11:45Z",
+      "pushedAt": "2026-12-07T21:42:01Z",
+      "signals": {
+        "readme": true,
+        "tests": true,
+        "ci": true,
+        "docker": true,
+        "files": 308
+      },
+      "ci": {
+        "workflow": "CI",
+        "conclusion": "success",
+        "at": "2026-11-25T20:35:37Z",
+        "url": "https://github.com/AntonioLoLa/f1-champion-predictor/actions/runs/45694866595"
+      }
+    },
+    {
+      "name": "MyPortfolio",
+      "description": "My personal site: an engineering field journal of my projects, in English and Spanish. Next.js, TypeScript, Tailwind.",
+      "url": "https://github.com/AntonioLoLa/MyPortfolio",
+      "homepage": "https://antoniolola-portfolio.vercel.app",
+      "language": "TypeScript",
+      "topics": [
+        "i18n",
+        "nextjs",
+        "portfolio",
+        "tailwindcss",
+        "typescript",
+        "vercel"
+      ],
+      "license": null,
+      "stars": 0,
+      "archived": false,
+      "createdAt": "2025-07-09T17:30:27Z",
+      "pushedAt": "2026-12-07T18:21:06Z",
+      "signals": {
+        "readme": true,
+        "tests": true,
+        "ci": true,
+        "docker": false,
+        "files": 78
+      },
+      "ci": {
+        "workflow": "CI",
+        "conclusion": "success",
+        "at": "2026-12-01T21:19:28Z",
+        "url": "https://github.com/AntonioLoLa/MyPortfolio/actions/runs/46747442620"
+      }
     },
     {
       "name": "expense-optimizer",
@@ -128,66 +235,6 @@
         "conclusion": "success",
         "at": "2026-12-01T20:02:00Z",
         "url": "https://github.com/AntonioLoLa/gotta-catch-em-all/actions/runs/46732980036"
-      }
-    },
-    {
-      "name": "f1-champion-predictor",
-      "description": "Probability of each driver winning the F1 World Championship, after every Grand Prix",
-      "url": "https://github.com/AntonioLoLa/f1-champion-predictor",
-      "homepage": "https://f1-champion-predictor.streamlit.app/",
-      "language": "Python",
-      "topics": [
-        "fastapi",
-        "formula1",
-        "machine-learning",
-        "mlflow",
-        "mlops",
-        "python",
-        "streamlit"
-      ],
-      "license": "MIT",
-      "stars": 0,
-      "archived": false,
-      "createdAt": "2026-07-29T16:11:45Z",
-      "pushedAt": "2026-11-30T21:00:32Z",
-      "signals": {
-        "readme": true,
-        "tests": true,
-        "ci": true,
-        "docker": true,
-        "files": 308
-      },
-      "ci": {
-        "workflow": "CI",
-        "conclusion": "success",
-        "at": "2026-11-25T20:35:37Z",
-        "url": "https://github.com/AntonioLoLa/f1-champion-predictor/actions/runs/45694866595"
-      }
-    },
-    {
-      "name": "MyPortfolio",
-      "description": null,
-      "url": "https://github.com/AntonioLoLa/MyPortfolio",
-      "homepage": "https://antoniolola-portfolio.vercel.app",
-      "language": "TypeScript",
-      "topics": [],
-      "license": null,
-      "stars": 0,
-      "archived": false,
-      "createdAt": "2025-07-09T17:30:27Z",
-      "pushedAt": "2026-11-30T18:15:47Z",
-      "signals": {
-        "readme": true,
-        "tests": true,
-        "ci": true,
-        "docker": false,
-        "files": 81
-      },
-      "ci": {
-        "workflow": "CI",
-        "conclusion": "success",
-        "at": "2026-11-18T21:57:45Z",
-        "url": "https://github.com/AntonioLoLa/MyPortfolio/actions/runs/44406696064"
       }
     }
   ]

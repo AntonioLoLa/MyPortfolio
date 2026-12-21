@@ -1,8 +1,41 @@
 {
   "user": "AntonioLoLa",
   "source": "api.github.com",
-  "syncedAt": "2026-12-15T00:22:54.314Z",
+  "syncedAt": "2026-12-21T14:07:26.537Z",
   "repos": [
+    {
+      "name": "MyPortfolio",
+      "description": "My personal site: an engineering field journal of my projects, in English and Spanish. Next.js, TypeScript, Tailwind.",
+      "url": "https://github.com/AntonioLoLa/MyPortfolio",
+      "homepage": "https://antoniolola-portfolio.vercel.app",
+      "language": "TypeScript",
+      "topics": [
+        "i18n",
+        "nextjs",
+        "portfolio",
+        "tailwindcss",
+        "typescript",
+        "vercel"
+      ],
+      "license": null,
+      "stars": 0,
+      "archived": false,
+      "createdAt": "2025-07-09T17:30:27Z",
+      "pushedAt": "2026-12-15T18:25:57Z",
+      "signals": {
+        "readme": true,
+        "tests": true,
+        "ci": true,
+        "docker": false,
+        "files": 78
+      },
+      "ci": {
+        "workflow": "CI",
+        "conclusion": "success",
+        "at": "2026-12-15T18:26:21Z",
+        "url": "https://github.com/AntonioLoLa/MyPortfolio/actions/runs/49614744685"
+      }
+    },
     {
       "name": "AntonioLoLa",
       "description": "Profile README",
@@ -46,7 +79,7 @@
         "vue"
       ],
       "license": "MIT",
-      "stars": 0,
+      "stars": 1,
       "archived": false,
       "createdAt": "2026-12-09T19:35:13Z",
       "pushedAt": "2026-12-10T20:15:27Z",
@@ -80,7 +113,7 @@
         "streamlit"
       ],
       "license": "MIT",
-      "stars": 0,
+      "stars": 1,
       "archived": false,
       "createdAt": "2026-07-29T16:11:45Z",
       "pushedAt": "2026-12-07T21:42:01Z",
@@ -96,39 +129,6 @@
         "conclusion": "success",
         "at": "2026-11-25T20:35:37Z",
         "url": "https://github.com/AntonioLoLa/f1-champion-predictor/actions/runs/45694866595"
-      }
-    },
-    {
-      "name": "MyPortfolio",
-      "description": "My personal site: an engineering field journal of my projects, in English and Spanish. Next.js, TypeScript, Tailwind.",
-      "url": "https://github.com/AntonioLoLa/MyPortfolio",
-      "homepage": "https://antoniolola-portfolio.vercel.app",
-      "language": "TypeScript",
-      "topics": [
-        "i18n",
-        "nextjs",
-        "portfolio",
-        "tailwindcss",
-        "typescript",
-        "vercel"
-      ],
-      "license": null,
-      "stars": 0,
-      "archived": false,
-      "createdAt": "2025-07-09T17:30:27Z",
-      "pushedAt": "2026-12-07T18:21:06Z",
-      "signals": {
-        "readme": true,
-        "tests": true,
-        "ci": true,
-        "docker": false,
-        "files": 78
-      },
-      "ci": {
-        "workflow": "CI",
-        "conclusion": "success",
-        "at": "2026-12-01T21:19:28Z",
-        "url": "https://github.com/AntonioLoLa/MyPortfolio/actions/runs/46747442620"
       }
     },
     {
@@ -149,7 +149,7 @@
         "streamlit"
       ],
       "license": "MIT",
-      "stars": 0,
+      "stars": 1,
       "archived": false,
       "createdAt": "2025-12-16T20:55:19Z",
       "pushedAt": "2026-12-01T20:48:21Z",
@@ -184,7 +184,7 @@
         "vercel"
       ],
       "license": null,
-      "stars": 0,
+      "stars": 1,
       "archived": false,
       "createdAt": "2024-08-06T09:43:13Z",
       "pushedAt": "2026-12-01T20:45:56Z",
